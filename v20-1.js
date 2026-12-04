@@ -19,38 +19,6 @@ function cardEntries201() {
   });
 }
 
-function paintCards201() {
-  const t = window.previewTheme201 || S.themes19?.[category201()];
-  if (!t?.panels) return;
-  const entries = cardEntries201();
-  for (const [key,el] of entries) {
-    const classes = ['all',...['section','.exercise'].filter(sel=>el.matches(sel)),key];
-    const style = Object.assign({},...classes.map(k=>t.panels[k]||{}));
-    paintPanel201(el,style,t.color);
-  }
-  for(const el of main.querySelectorAll('.meter')) paintPanel201(el,{...t.panels.all,...t.panels['.meter']},t.color);
-}
-function paintPanel201(el,style,color) {
-  const set=(k,v)=>el.style.setProperty(k,v,'important');
-  if(style.art==='plain') set('background','#111a25');
-  if(/^energy-[0-3]\.jpg$/.test(style.art)){
-    const shade=1-(style.intensity??45)/100;
-    set('background',`linear-gradient(100deg,rgba(8,13,20,.92),rgba(8,13,20,${shade})),url("${style.art}") center/cover`);
-  }
-  if(['bolt','beam','burst'].includes(style.fx)){
-    if(getComputedStyle(el).position==='static')el.style.position='relative';
-    const layer=document.createElement('span');layer.className='effect201 '+style.fx;layer.setAttribute('aria-hidden','true');
-    layer.style.setProperty('--effect-color',color||'#70cbff');
-    layer.style.opacity=(style.intensity??45)/100;el.append(layer);
-  }
-  if(style.border==='none') set('border','0');
-  if(style.border==='plain') set('border','1px solid #657184');
-  if(['glow','animated'].includes(style.border)){
-    set('border','2px solid '+color);set('box-shadow','inset 0 0 12px '+color);
-    if(style.border==='animated')el.classList.add('aura201');
-  }
-}
-
 async function compactPhoto201(file,maxSize) {
   if(!file || file.size>25e6) throw Error('Choose an image smaller than 25 MB.');
   const url=URL.createObjectURL(file);
@@ -262,6 +230,6 @@ render=function(){
     if(grid)for(const i of [3,4]){const card=document.createElement('div');card.className='homecard';card.innerHTML='<small>'+nutrientNames201[i]+'</small><div class="homevalue">'+round201(totals[i])+' g</div><small>'+(missing[i]?'Some entries lack label values':'Consumed today')+'</small>';grid.append(card)}
   }
   if(view==='progress')weekNutrition201();
-  paintCards201();
+  paintStudio202();
 };
 render();
